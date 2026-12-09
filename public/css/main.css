@@ -240,6 +240,12 @@ html.translations-ready body { opacity: 1; }
 .listening-track { overflow: hidden; font-size: 0.93rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .listening-arrow { margin-left: auto; color: var(--muted); }
 .listening-card.fade-out { opacity: 0; transform: translateY(4px); }
+.listening-card[hidden], .track-progress[hidden] { display: none; }
+.track-progress { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; margin: 10px 4px 0; }
+.progress-time { min-width: 32px; color: var(--muted); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+.progress-time:last-child { text-align: right; }
+.progress-track { height: 4px; overflow: hidden; border-radius: 999px; background: var(--accent-soft); }
+.progress-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent-strong); }
 .live-dot { display: inline-block; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: currentColor; }
 .live-dot.active { animation: live-pulse 1.5s ease-out infinite; }
 @keyframes live-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }

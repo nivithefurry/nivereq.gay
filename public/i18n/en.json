@@ -35,7 +35,7 @@
   "footer": { "note": "made with ❤️ & ☕" },
   "console": { "message": "No snooping in the code, fluffball!" },
   "widgets": {
-    "lastfm": { "now": "Currently listening", "last": "🎶 Last listened" },
+    "spotify": { "now": "Currently listening", "paused": "Paused" },
     "discordOnline": "{count} members online",
     "discordUnavailable": "Discord status is temporarily unavailable."
   },

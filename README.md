@@ -1,12 +1,12 @@
 # nivereq's website
 
-A bilingual personal website for nivereq, a creator, streamer, developer, photographer, and furry from Krakow. It includes a profile, fursona information and artwork gallery, plus live Last.fm, Discord, and pat-counter widgets.
+A bilingual personal website for nivereq, a creator, streamer, developer, photographer, and furry from Krakow. It includes a profile, fursona information and artwork gallery, plus live Spotify, Discord, and pat-counter widgets.
 
 ## Technology
 
 - Static HTML and CSS
 - Vanilla JavaScript with shared Polish and English JSON dictionaries
-- Cloudflare Pages Functions for the Last.fm status and pat counter
+- Cloudflare Pages Functions for Spotify playback status and the pat counter
 - Lanyard API for the home-page Discord avatar
 - Cloudflare Pages for hosting
 
@@ -38,10 +38,21 @@ The gallery manager uses SQLite outside `public/`. See [art-manager/README.md](a
 
 The Pages Functions read these Cloudflare environment bindings:
 
-- `LASTFM_USER` and `LASTFM_KEY` for the Last.fm widget
+- `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` as encrypted Pages secrets
+- `SPOTIFY_TOKEN_STORE` as a Cloudflare KV namespace binding. OAuth stores the refresh token here; tokens are never sent to the browser.
 - `PAT_COUNTER` as the KV namespace for the pat counter
 
 Set secrets and bindings in the Cloudflare Pages project settings. Do not commit credentials.
+
+### Spotify Developer setup
+
+1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) and copy its Client ID and Client Secret into the Cloudflare Pages environment (production and preview as appropriate). `.env.example` lists the variable names; never put real credentials there.
+2. Create a KV namespace and bind it to the Pages project using the exact binding name `SPOTIFY_TOKEN_STORE`.
+3. Add this exact Redirect URI to the Spotify app, separately for each deployment hostname: `https://YOUR_SITE_HOST/api/spotify/callback` (for example, production and a local Pages dev hostname each require their own URI). The URI must exactly match the hostname used to authorize.
+4. Deploy, then open `https://YOUR_SITE_HOST/api/spotify/auth` while signed into the Spotify account whose playback should appear. Approve `user-read-currently-playing`. The callback stores the refresh token in KV and shows a completion message.
+5. Spotify status is fetched through `/api/spotify`; responses are cached in KV for 20 seconds. The browser animates progress between polls. The callback and `/api/spotify/auth` are only for initial account authorization.
+
+For local development, use a Pages-compatible runtime with the same KV binding and configure the callback URI for that local runtime hostname in the Spotify dashboard. The redirect URI used at authorization must be exactly the same one sent during token exchange.
 
 Patting has no application rate limit. The Pages Function requires an `Origin` matching the site's origin and rejects missing or cross-origin requests. The global count is stored in KV under the `count` key.
 

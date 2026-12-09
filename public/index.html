@@ -248,9 +248,9 @@
       <section class="content-section live-section" aria-labelledby="listening-title">
         <div class="section-intro section-intro-compact">
           <span class="eyebrow" data-i18n="listening.eyebrow">Na żywo</span>
-          <h2 id="listening-title">last.fm</h2>
+          <h2 id="listening-title">spotify</h2>
         </div>
-        <a class="listening-card" target="_blank" rel="noopener noreferrer" id="lastfm-link">
+        <a class="listening-card" target="_blank" rel="noopener noreferrer" id="spotify-link">
           <div class="album-art-wrap"><img id="album-art" alt="Album artwork" /></div>
           <div class="listening-copy">
             <span class="listening-status" id="status-label"><span class="live-dot" id="live-dot"></span><span id="status-text"></span></span>
@@ -258,6 +258,11 @@
           </div>
           <i class="bi bi-arrow-up-right listening-arrow" aria-hidden="true"></i>
         </a>
+        <div class="track-progress" id="track-progress" aria-label="Track progress" hidden>
+          <span class="progress-time" id="progress-current">0:00</span>
+          <div class="progress-track" role="progressbar" aria-label="Track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill" id="progress-fill"></span></div>
+          <span class="progress-time" id="progress-duration">0:00</span>
+        </div>
       </section>
 
       <section class="content-section community-section" aria-labelledby="community-title">
@@ -286,7 +291,7 @@
     <script src="js/Utility/themeSwitcher.js"></script>
     <script src="js/Utility/discordWidget.js"></script>
     <script src="js/Utility/discordAvatar.js"></script>
-    <script src="js/Utility/lastFm.js"></script>
+    <script src="js/Utility/spotify.js"></script>
     <script src="js/Utility/Age.js"></script>
     <script src="js/Utility/pat.js"></script>
   </body>

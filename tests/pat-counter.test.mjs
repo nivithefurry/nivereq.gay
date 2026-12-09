@@ -93,40 +93,38 @@ test("invalid input and storage errors do not change the count", async () => {
   assert.equal((await failed.json()).success, false);
 });
 
-test("Last.fm API rejects cross-origin requests and allows same-origin frontend fetches", async () => {
-  const lastFmSource = await readFile(new URL("../functions/api/lastfm.js", import.meta.url), "utf8");
-  const { onRequest } = await import(`data:text/javascript;base64,${Buffer.from(lastFmSource).toString("base64")}`);
+test("Spotify API rejects cross-origin requests and returns currently playing track data", async () => {
+  const spotifySource = await readFile(new URL("../functions/api/spotify.js", import.meta.url), "utf8");
+  const { onRequestGet } = await import(`data:text/javascript;base64,${Buffer.from(spotifySource).toString("base64")}`);
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = async () => Response.json({
-    recenttracks: { track: [{ name: "Test track", artist: { "#text": "Test artist" } }] },
-  });
-  const env = { LASTFM_USER: "test-user", LASTFM_KEY: "test-key" };
-  const request = (headers) => new Request("https://nivereq.cafe/api/lastfm", { headers });
+  globalThis.fetch = async (url) => String(url).includes("accounts.spotify.com")
+    ? Response.json({ access_token: "test-access-token" })
+    : Response.json({ is_playing: true, progress_ms: 84_000, item: {
+      id: "track-id", name: "Test track", artists: [{ name: "Test artist" }], duration_ms: 227_000,
+      album: { name: "Test album", images: [{ url: "https://example.com/art.jpg" }] },
+      external_urls: { spotify: "https://open.spotify.com/track/track-id" },
+    } });
+  const env = { SPOTIFY_CLIENT_ID: "test-id", SPOTIFY_CLIENT_SECRET: "test-secret", SPOTIFY_REFRESH_TOKEN: "test-refresh" };
+  const request = (headers) => new Request("https://nivereq.cafe/api/spotify", { headers });
   try {
-    const crossOrigin = await onRequest({
+    const crossOrigin = await onRequestGet({
       env,
-      request: request({ Origin: "https://attacker.example", "x-internal-request": "yes" }),
+      request: request({ Origin: "https://attacker.example" }),
     });
     assert.equal(crossOrigin.status, 403);
 
-    const crossSiteFetch = await onRequest({
+    const sameOrigin = await onRequestGet({
       env,
-      request: request({ "sec-fetch-site": "cross-site", "x-internal-request": "yes" }),
-    });
-    assert.equal(crossSiteFetch.status, 403);
-
-    const sameOrigin = await onRequest({
-      env,
-      request: request({ Origin: "https://nivereq.cafe", "x-internal-request": "yes" }),
+      request: request({ Origin: "https://nivereq.cafe" }),
     });
     assert.equal(sameOrigin.status, 200);
     assert.deepEqual(await sameOrigin.json(), {
-      artist: "Test artist",
-      name: "Test track",
-      albumArt: null,
-      nowPlaying: false,
-      date: null,
-      url: null,
+      isPlaying: true,
+      track: {
+        id: "track-id", name: "Test track", artist: "Test artist", album: "Test album",
+        albumArt: "https://example.com/art.jpg", durationMs: 227_000, progressMs: 84_000,
+        url: "https://open.spotify.com/track/track-id",
+      },
     });
   } finally {
     globalThis.fetch = originalFetch;

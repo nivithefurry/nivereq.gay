@@ -35,7 +35,7 @@
   "footer": { "note": "zrobione z ❤️ i ☕" },
   "console": { "message": "Nie podglądaj kodu, futrzaku!" },
   "widgets": {
-    "lastfm": { "now": "Aktualnie słucha", "last": "🎶 Ostatnio słuchał" },
+    "spotify": { "now": "Aktualnie słucha", "paused": "Wstrzymano" },
     "discordOnline": "{count} osób online",
     "discordUnavailable": "Status Discorda jest chwilowo niedostępny."
   },
