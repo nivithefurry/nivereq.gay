@@ -16,6 +16,7 @@
 .fact-pill i { color: var(--accent); }
 .fact-pill-relationship { border-color: color-mix(in srgb, var(--rose) 38%, var(--border)); background: color-mix(in srgb, var(--rose) 10%, var(--surface-raised)); color: var(--relationship-accent); }
 .fact-pill-relationship i { color: inherit; }
+.character-download { margin-top: 20px; }
 .fursona-section { margin-top: clamp(68px, 10vw, 112px); }
 .palette-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .color-swatch { display: flex; min-height: 78px; align-items: end; padding: 10px; border: 1px solid var(--border); border-radius: 18px; background: var(--swatch); cursor: pointer; transition: transform 170ms ease, box-shadow 170ms ease; }
