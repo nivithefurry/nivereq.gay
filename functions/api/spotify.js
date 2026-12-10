@@ -63,6 +63,8 @@ export async function onRequestGet({ env, request }) {
     }
     return json(output);
   } catch (error) {
+    // Keep diagnostics server-side; never log tokens, credentials, or request headers.
+    console.error("Spotify currently-playing request failed:", error instanceof Error ? error.message : "Unknown error");
     try {
       const last = store && await store.get("last-good", "json");
       if (last) return json({ ...last, stale: true });
