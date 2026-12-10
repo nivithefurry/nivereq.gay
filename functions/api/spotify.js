@@ -37,7 +37,7 @@ export async function onRequestGet({ env, request }) {
     });
     if (response.status === 204) {
       const empty = { isPlaying: false, track: null };
-      if (store) await store.put(CACHE_KEY, JSON.stringify({ data: empty, expiresAt: Date.now() + CACHE_TTL * 1000 }), { expirationTtl: CACHE_TTL });
+      if (store) await store.put(CACHE_KEY, JSON.stringify({ data: empty, expiresAt: Date.now() + CACHE_TTL * 1000 }));
       return json(empty);
     }
     if (response.status === 401) throw new Error("Spotify authorization expired.");
@@ -58,7 +58,7 @@ export async function onRequestGet({ env, request }) {
       },
     };
     if (store) {
-      await store.put(CACHE_KEY, JSON.stringify({ data: output, expiresAt: Date.now() + CACHE_TTL * 1000 }), { expirationTtl: CACHE_TTL });
+      await store.put(CACHE_KEY, JSON.stringify({ data: output, expiresAt: Date.now() + CACHE_TTL * 1000 }));
       if (output.track) await store.put("last-good", JSON.stringify(output));
     }
     return json(output);
