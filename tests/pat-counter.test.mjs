@@ -131,6 +131,46 @@ test("Spotify API rejects cross-origin requests and returns currently playing tr
   }
 });
 
+test("Spotify keeps the last track visible as paused when playback returns 204", async () => {
+  const spotifySource = await readFile(new URL("../functions/api/spotify.js", import.meta.url), "utf8");
+  const { onRequestGet: getSpotify } = await import(`data:text/javascript;base64,${Buffer.from(spotifySource).toString("base64")}`);
+  const values = new Map([["refresh-token", "test-refresh"], ["last-good", JSON.stringify({
+    data: {
+      isPlaying: true,
+      track: { id: "track-id", name: "Test track", artist: "Test artist", album: "Test album", albumArt: null, durationMs: 200_000, progressMs: 50_000, url: "https://open.spotify.com/" },
+    },
+    observedAt: 1_000,
+  })]]);
+  const store = {
+    async get(key, type) {
+      const value = values.get(key);
+      if (value == null || type !== "json") return value ?? null;
+      return JSON.parse(value);
+    },
+    async put(key, value) { values.set(key, value); },
+  };
+  const originalFetch = globalThis.fetch;
+  const originalNow = Date.now;
+  globalThis.fetch = async (url) => String(url).includes("accounts.spotify.com")
+    ? Response.json({ access_token: "test-access-token" })
+    : new Response(null, { status: 204 });
+  Date.now = () => 5_000;
+  try {
+    const response = await getSpotify({
+      env: { SPOTIFY_CLIENT_ID: "test-id", SPOTIFY_CLIENT_SECRET: "test-secret", SPOTIFY_TOKEN_STORE: store },
+      request: new Request("https://nivereq.cafe/api/spotify"),
+    });
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      isPlaying: false,
+      track: { id: "track-id", name: "Test track", artist: "Test artist", album: "Test album", albumArt: null, durationMs: 200_000, progressMs: 54_000, url: "https://open.spotify.com/" },
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+    Date.now = originalNow;
+  }
+});
+
 test("Discord avatar endpoint resolves the current animated avatar and can fall back to default", async () => {
   const avatarSource = await readFile(new URL("../functions/api/discord-avatar.js", import.meta.url), "utf8");
   const { onRequestGet } = await import(`data:text/javascript;base64,${Buffer.from(avatarSource).toString("base64")}`);
