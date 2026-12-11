@@ -171,6 +171,46 @@ test("Spotify keeps the last track visible as paused when playback returns 204",
   }
 });
 
+test("Spotify OAuth only starts after the private setup secret is submitted", async () => {
+  const authSource = await readFile(new URL("../functions/api/spotify/auth.js", import.meta.url), "utf8");
+  const { onRequestGet, onRequestPost } = await import(`data:text/javascript;base64,${Buffer.from(authSource).toString("base64")}`);
+  const values = new Map();
+  const store = {
+    async get(key) { return values.get(key) ?? null; },
+    async put(key, value, options) { values.set(key, value); assert.equal(options.expirationTtl, 600); },
+  };
+  const setupSecret = "a".repeat(64);
+  const env = {
+    SPOTIFY_CLIENT_ID: "test-client",
+    SPOTIFY_CLIENT_SECRET: "test-client-secret",
+    SPOTIFY_OAUTH_SETUP_SECRET: setupSecret,
+    SPOTIFY_TOKEN_STORE: store,
+  };
+  const base = "https://nivereq.cafe/api/spotify/auth";
+  const formRequest = (secret, origin = "https://nivereq.cafe") => new Request(base, {
+    method: "POST",
+    headers: { Origin: origin, "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ setupSecret: secret }),
+  });
+
+  const page = await onRequestGet({ env, request: new Request(base) });
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /type="password"/);
+  assert.equal(values.size, 0);
+
+  const crossOrigin = await onRequestPost({ env, request: formRequest(setupSecret, "https://attacker.example") });
+  assert.equal(crossOrigin.status, 403);
+  const wrongSecret = await onRequestPost({ env, request: formRequest("wrong-secret") });
+  assert.equal(wrongSecret.status, 403);
+  assert.equal(values.size, 0);
+
+  const authorized = await onRequestPost({ env, request: formRequest(setupSecret) });
+  assert.equal(authorized.status, 302);
+  const authorizeUrl = new URL(authorized.headers.get("Location"));
+  assert.equal(authorizeUrl.origin, "https://accounts.spotify.com");
+  assert.equal(values.get(`oauth-state:${authorizeUrl.searchParams.get("state")}`), "authorized");
+});
+
 test("Discord avatar endpoint resolves the current animated avatar and can fall back to default", async () => {
   const avatarSource = await readFile(new URL("../functions/api/discord-avatar.js", import.meta.url), "utf8");
   const { onRequestGet } = await import(`data:text/javascript;base64,${Buffer.from(avatarSource).toString("base64")}`);

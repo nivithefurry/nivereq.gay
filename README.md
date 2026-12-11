@@ -39,6 +39,7 @@ The gallery manager uses SQLite outside `public/`. See [art-manager/README.md](a
 The Pages Functions read these Cloudflare environment bindings:
 
 - `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` as encrypted Pages secrets
+- `SPOTIFY_OAUTH_SETUP_SECRET` as a long random secret (at least 32 characters) used to protect Spotify account linking and reauthorization
 - `SPOTIFY_TOKEN_STORE` as a Cloudflare KV namespace binding. OAuth stores the refresh token here; tokens are never sent to the browser.
 - `PAT_COUNTER` as the KV namespace for the pat counter
 
@@ -49,8 +50,9 @@ Set secrets and bindings in the Cloudflare Pages project settings. Do not commit
 1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) and copy its Client ID and Client Secret into the Cloudflare Pages environment (production and preview as appropriate). `.env.example` lists the variable names; never put real credentials there.
 2. Create a KV namespace and bind it to the Pages project using the exact binding name `SPOTIFY_TOKEN_STORE`.
 3. Add this exact Redirect URI to the Spotify app, separately for each deployment hostname: `https://YOUR_SITE_HOST/api/spotify/callback` (for example, production and a local Pages dev hostname each require their own URI). The URI must exactly match the hostname used to authorize.
-4. Deploy, then open `https://YOUR_SITE_HOST/api/spotify/auth` while signed into the Spotify account whose playback should appear. Approve `user-read-currently-playing`. The callback stores the refresh token in KV and shows a completion message.
-5. Spotify status is fetched through `/api/spotify`; responses are cached in KV for 20 seconds. The browser animates progress between polls. The callback and `/api/spotify/auth` are only for initial account authorization.
+4. Generate a private setup secret (for example with `openssl rand -hex 32`) and add it as the encrypted Pages secret `SPOTIFY_OAUTH_SETUP_SECRET`. Do not commit or share it.
+5. Deploy, then open `https://YOUR_SITE_HOST/api/spotify/auth`. Enter the setup secret, sign into the Spotify account whose playback should appear, and approve `user-read-currently-playing`. Only a request with the secret can create a valid OAuth state; the callback accepts only these authorized, short-lived states before it can store or replace the refresh token.
+6. Spotify status is fetched through `/api/spotify`; responses are cached in KV for 20 seconds. The browser animates progress between polls. Keep `SPOTIFY_OAUTH_SETUP_SECRET` private; use the same protected flow to reauthorize after Spotify refresh token expiry.
 
 For local development, use a Pages-compatible runtime with the same KV binding and configure the callback URI for that local runtime hostname in the Spotify dashboard. The redirect URI used at authorization must be exactly the same one sent during token exchange.
 

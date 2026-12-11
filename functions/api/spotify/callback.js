@@ -5,7 +5,7 @@ export async function onRequestGet({ env, request }) {
   const store = env.SPOTIFY_TOKEN_STORE;
   if (!store || !state || !code || !env.SPOTIFY_CLIENT_ID || !env.SPOTIFY_CLIENT_SECRET) return new Response("Spotify authorization could not be completed.", { status: 400 });
   const stateKey = `oauth-state:${state}`;
-  if (!await store.get(stateKey)) return new Response("Invalid or expired OAuth state.", { status: 400 });
+  if (await store.get(stateKey) !== "authorized") return new Response("Invalid or expired OAuth state.", { status: 400 });
   await store.delete(stateKey);
   const redirectUri = `${url.origin}/api/spotify/callback`;
   const response = await fetch("https://accounts.spotify.com/api/token", {
