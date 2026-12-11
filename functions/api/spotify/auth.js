@@ -32,14 +32,14 @@ function loginForm(status = 200) {
 <main class="box"><h1>Autoryzacja Spotify</h1><p>To prywatny ekran konfiguracji widżetu. Podaj sekret konfiguracji, aby rozpocząć lub odnowić autoryzację.</p>${errorMessage}<form method="post" action="/api/spotify/auth"><label for="setup-secret">Sekret konfiguracji</label><input id="setup-secret" name="setupSecret" type="password" autocomplete="current-password" required><button type="submit">Kontynuuj do Spotify</button></form></main></html>`, status);
 }
 
-export async function onRequestGet({ env }) {
+async function getAuthPage({ env }) {
   if (!env.SPOTIFY_TOKEN_STORE || !env.SPOTIFY_CLIENT_ID || !env.SPOTIFY_CLIENT_SECRET || !env.SPOTIFY_OAUTH_SETUP_SECRET || env.SPOTIFY_OAUTH_SETUP_SECRET.length < 32) {
     return response("<p>Spotify OAuth configuration is incomplete.</p>", 503);
   }
   return loginForm();
 }
 
-export async function onRequestPost({ env, request }) {
+async function startSpotifyAuthorization({ env, request }) {
   const origin = request.headers.get("Origin");
   if (!origin || new URL(origin).origin !== new URL(request.url).origin) {
     return response("<p>Cross-origin request rejected.</p>", 403);
@@ -68,4 +68,22 @@ export async function onRequestPost({ env, request }) {
     state,
   });
   return Response.redirect(authorize, 302);
+}
+
+export async function onRequestGet(context) {
+  try {
+    return await getAuthPage(context);
+  } catch (error) {
+    console.error("Spotify auth page failed:", error instanceof Error ? error.message : "Unknown error");
+    return response("<p>Nie udało się otworzyć konfiguracji Spotify. Sprawdź logi funkcji Pages.</p>", 500);
+  }
+}
+
+export async function onRequestPost(context) {
+  try {
+    return await startSpotifyAuthorization(context);
+  } catch (error) {
+    console.error("Spotify authorization start failed:", error instanceof Error ? error.message : "Unknown error");
+    return response("<p>Nie udało się rozpocząć autoryzacji Spotify. Sprawdź logi funkcji Pages.</p>", 500);
+  }
 }
