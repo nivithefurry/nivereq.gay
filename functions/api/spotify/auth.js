@@ -41,7 +41,16 @@ async function getAuthPage({ env }) {
 
 async function startSpotifyAuthorization({ env, request }) {
   const origin = request.headers.get("Origin");
-  if (!origin || new URL(origin).origin !== new URL(request.url).origin) {
+  const fetchSite = request.headers.get("Sec-Fetch-Site");
+  let sameOrigin = origin === "null" && fetchSite === "same-origin";
+  if (origin && origin !== "null") {
+    try {
+      sameOrigin = new URL(origin).origin === new URL(request.url).origin;
+    } catch {
+      sameOrigin = false;
+    }
+  }
+  if (!sameOrigin) {
     return response("<p>Cross-origin request rejected.</p>", 403);
   }
 

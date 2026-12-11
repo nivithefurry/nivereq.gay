@@ -187,9 +187,9 @@ test("Spotify OAuth only starts after the private setup secret is submitted", as
     SPOTIFY_TOKEN_STORE: store,
   };
   const base = "https://nivereq.cafe/api/spotify/auth";
-  const formRequest = (secret, origin = "https://nivereq.cafe") => new Request(base, {
+  const formRequest = (secret, origin = "https://nivereq.cafe", fetchSite = "same-origin") => new Request(base, {
     method: "POST",
-    headers: { Origin: origin, "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { Origin: origin, "Sec-Fetch-Site": fetchSite, "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ setupSecret: secret }),
   });
 
@@ -202,9 +202,11 @@ test("Spotify OAuth only starts after the private setup secret is submitted", as
   assert.equal(crossOrigin.status, 403);
   const wrongSecret = await onRequestPost({ env, request: formRequest("wrong-secret") });
   assert.equal(wrongSecret.status, 403);
+  const opaqueCrossOrigin = await onRequestPost({ env, request: formRequest(setupSecret, "null", "cross-site") });
+  assert.equal(opaqueCrossOrigin.status, 403);
   assert.equal(values.size, 0);
 
-  const authorized = await onRequestPost({ env, request: formRequest(setupSecret) });
+  const authorized = await onRequestPost({ env, request: formRequest(setupSecret, "null") });
   assert.equal(authorized.status, 302);
   const authorizeUrl = new URL(authorized.headers.get("Location"));
   assert.equal(authorizeUrl.origin, "https://accounts.spotify.com");
