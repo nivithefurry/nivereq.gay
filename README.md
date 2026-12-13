@@ -4,7 +4,8 @@ A bilingual personal website for nivereq, a creator, streamer, developer, photog
 
 ## Technology
 
-- Static HTML and CSS
+- Static HTML and CSS (shared design tokens and light/dark themes in `public/css/main.css`)
+- Lexend for display type, self-hosted as a Latin/Polish subset (`public/assets/fonts/lexend-latin.woff2`, built from `Lexend.ttf`)
 - Vanilla JavaScript with shared Polish and English JSON dictionaries
 - Cloudflare Pages Functions for Spotify playback status and the pat counter
 - Lanyard API for the home-page Discord avatar

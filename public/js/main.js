@@ -27,9 +27,40 @@ function readTranslation(dictionary, key) {
   return key.split(".").reduce((value, part) => value?.[part], dictionary);
 }
 
+/** Reads a key from the loaded dictionary, falling back when translations are unavailable. */
+function translate(key, fallback = "") {
+  const value = window.siteTranslations ? readTranslation(window.siteTranslations, key) : undefined;
+  return typeof value === "string" ? value : fallback;
+}
+
 function sitePath(path) {
   const root = window.siteRoot || "/";
   return root === "/" ? path : `${root.slice(0, -1)}${path}`;
+}
+
+// Each page's <body data-i18n-title> identifies which copy describes it in structured data.
+const pageDescriptionKeys = {
+  "meta.title": "meta.description",
+  "fursona.metaTitle": "fursona.metaDescription",
+  "fursuit.title": "fursuit.metaDescription",
+};
+
+function localizeStructuredData(dictionary, titleKey) {
+  const structuredData = document.getElementById("page-structured-data");
+  if (!structuredData) return;
+  try {
+    const schema = JSON.parse(structuredData.textContent);
+    schema.inLanguage = currentLang;
+    const description = readTranslation(dictionary, pageDescriptionKeys[titleKey] || "meta.description");
+    if (description) schema.description = description;
+    if (titleKey === "fursona.metaTitle") {
+      if (schema.mainEntity?.["@type"] === "Person") schema.mainEntity.description = dictionary.fursona.intro2;
+      if (schema.hasPart) schema.hasPart.description = dictionary.fursona.metaDescription;
+    }
+    structuredData.textContent = JSON.stringify(schema);
+  } catch (error) {
+    console.warn("Structured data could not be localized.", error);
+  }
 }
 
 async function loadTranslations() {
@@ -43,20 +74,9 @@ async function loadTranslations() {
   if (titleKey) document.title = readTranslation(dictionary, titleKey) || dictionary.meta.title;
   const socialLocale = document.querySelector('meta[property="og:locale"]');
   if (socialLocale) socialLocale.content = currentLang === "en" ? "en_US" : "pl_PL";
-  const structuredData = document.getElementById("page-structured-data");
-  if (structuredData) {
-    try {
-      const schema = JSON.parse(structuredData.textContent);
-      schema.inLanguage = currentLang;
-      schema.description = readTranslation(dictionary, titleKey === "fursona.metaTitle" ? "fursona.metaDescription" : "meta.description");
-      if (schema.mainEntity) schema.mainEntity.description = dictionary.fursona.intro2;
-      if (schema.hasPart) schema.hasPart.description = dictionary.fursona.metaDescription;
-      structuredData.textContent = JSON.stringify(schema);
-    } catch (error) {
-      console.warn("Structured data could not be localized.", error);
-    }
-  }
+  localizeStructuredData(dictionary, titleKey);
 
+  // Dictionary strings are first-party content and may contain inline markup (e.g. highlights).
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const translated = readTranslation(dictionary, element.dataset.i18n);
     if (translated === undefined) return;
@@ -173,6 +193,57 @@ window.translationsReady.then((dictionary) => {
 
 requestAnimationFrame(() => document.body.classList.add("page-loaded"));
 
+/* Lightbox dialogs ----------------------------------------------------------
+   Image viewers are native <dialog> elements: the browser handles the focus
+   trap, Escape and the inert background. Focus returns to the opener. */
+
+function openLightbox(dialog, opener = document.activeElement) {
+  if (!dialog || dialog.open) return;
+  dialog.returnFocusTarget = opener;
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+  dialog.querySelector(".modal-close")?.focus();
+}
+
+function closeLightbox(dialog) {
+  if (!dialog?.open) return;
+  if (typeof dialog.close === "function") dialog.close();
+  else {
+    dialog.removeAttribute("open");
+    dialog.dispatchEvent(new Event("close"));
+  }
+}
+
+document.querySelectorAll("dialog.lightbox").forEach((dialog) => {
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || event.target.closest(".modal-close")) closeLightbox(dialog);
+  });
+  dialog.addEventListener("close", () => {
+    const target = dialog.returnFocusTarget;
+    dialog.returnFocusTarget = null;
+    if (target?.isConnected) target.focus({ preventScroll: true });
+  });
+});
+
+/* In-page links -------------------------------------------------------------
+   Pages use <base href>, which makes "#id" links resolve against the site root
+   (e.g. /pl#about would load /#about). Handle them on the current page instead. */
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const target = document.getElementById(decodeURIComponent(link.getAttribute("href").slice(1)));
+  if (!target) return;
+  event.preventDefault();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+  target.focus({ preventScroll: true });
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}#${target.id}`);
+});
+
+/* Header and reveal-on-scroll ---------------------------------------------- */
+
 const siteHeader = document.querySelector(".site-header");
 let headerFrame = 0;
 
@@ -191,7 +262,7 @@ window.addEventListener("scroll", () => {
   });
 }, { passive: true });
 
-const revealElements = document.querySelectorAll(".content-section, .character-feature, .fursona-section");
+const revealElements = document.querySelectorAll(".content-section, .character-feature, .fursona-section, .fursuit-gallery-section");
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {

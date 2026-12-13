@@ -76,9 +76,9 @@ async function flushPats() {
   } catch (error) {
     requestFailed = true;
     console.info("Pat counter could not be synced in this environment.", error);
-    showMessage(currentLanguage() === "en"
+    showMessage(window.siteTranslations?.hero?.patSyncError || (currentLanguage() === "en"
       ? "The pat did not sync. Please try again."
-      : "Nie udało się zapisać głaskania. Spróbuj ponownie.");
+      : "Nie udało się zapisać głaskania. Spróbuj ponownie."));
     loadPatCount();
   } finally {
     requestInFlight = false;

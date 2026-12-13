@@ -1,46 +1,50 @@
 const referenceButton = document.getElementById("fursona-image-button");
 const referenceModal = document.getElementById("image-modal");
 const referenceImage = document.getElementById("modal-img");
-const referenceCloseButton = document.getElementById("modal-close");
-let modalReturnFocus = null;
+const copyStatus = document.getElementById("copy-status");
 
-function openReference() {
+referenceButton?.addEventListener("click", () => {
   if (!referenceModal || !referenceImage) return;
-  modalReturnFocus = document.activeElement;
   referenceImage.src = document.getElementById("fursona-img").src;
-  referenceModal.classList.add("active");
-  referenceModal.setAttribute("aria-hidden", "false");
-  referenceCloseButton?.focus();
-}
-
-function closeReference() {
-  if (!referenceModal?.classList.contains("active")) return;
-  referenceModal.classList.remove("active");
-  referenceModal.setAttribute("aria-hidden", "true");
-  modalReturnFocus?.focus?.();
-}
-
-referenceButton?.addEventListener("click", openReference);
-referenceCloseButton?.addEventListener("click", closeReference);
-referenceModal?.addEventListener("click", (event) => {
-  if (event.target === referenceModal) closeReference();
+  openLightbox(referenceModal, referenceButton);
 });
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeReference();
-});
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  // Fallback for browsers or contexts without the async Clipboard API.
+  const field = Object.assign(document.createElement("textarea"), { value: text });
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.append(field);
+  field.select();
+  const copied = document.execCommand("copy");
+  field.remove();
+  if (!copied) throw new Error("Copy command was rejected.");
+}
 
 window.translationsReady.then(() => {
+  const copyLabel = window.siteTranslations?.fursona?.copyColor || "Copy color";
+  const copiedLabel = window.siteTranslations?.fursona?.copied || "Copied!";
   document.querySelectorAll(".color-swatch").forEach((swatch) => {
     const color = swatch.dataset.color;
-    const label = swatch.querySelector("span");
-    const copyLabel = window.siteTranslations?.fursona?.copyColor || "Copy color";
-    swatch.setAttribute("aria-label", `${copyLabel} ${color}`);
+    const label = swatch.querySelector(".color-swatch-label span");
+    let resetTimer;
+    const name = swatch.querySelector(".color-swatch-name")?.textContent.trim();
+    swatch.setAttribute("aria-label", name ? `${copyLabel} ${color} — ${name}` : `${copyLabel} ${color}`);
     swatch.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(color);
-        label.textContent = window.siteTranslations?.fursona?.copied || "Copied!";
+        await copyText(color);
+        window.clearTimeout(resetTimer);
+        label.textContent = copiedLabel;
+        if (copyStatus) copyStatus.textContent = `${copiedLabel} ${color}`;
+        swatch.classList.remove("copied");
+        void swatch.offsetWidth;
         swatch.classList.add("copied");
-        window.setTimeout(() => {
+        resetTimer = window.setTimeout(() => {
           label.textContent = color;
           swatch.classList.remove("copied");
         }, 900);

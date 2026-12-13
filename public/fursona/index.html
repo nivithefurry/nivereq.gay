@@ -17,6 +17,7 @@
     <meta name="description" content="Meet nivereq's fursona, an arctic fox. Ref sheet, color palette, and basic information." data-i18n-content="fursona.metaDescription" />
     <meta name="author" content="nivereq" />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f6f7f6" />
     <link rel="canonical" href="https://nivereq.cafe/fursona/" />
     <link rel="alternate" hreflang="pl" href="https://nivereq.cafe/fursona/?lang=pl" />
     <link rel="alternate" hreflang="en" href="https://nivereq.cafe/fursona/" />
@@ -40,39 +41,15 @@
       {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
+        "inLanguage": "en",
         "name": "nivereq — fursona",
         "url": "https://nivereq.cafe/fursona/",
         "description": "Meet nivereq's arctic fox fursona, with reference art, colors, and character details.",
-        "about": {
-          "@type": "Thing",
-          "name": "nivereq's arctic fox fursona"
-        },
-        "primaryImageOfPage": "https://nivereq.cafe/assets/img/nivereq_current_ref.jpg"
-      }
-    </script>
-    <link rel="icon" type="image/png" href="assets/favicons/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicons/favicon.svg" />
-    <link rel="shortcut icon" href="assets/favicons/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png" />
-    <link rel="manifest" href="assets/favicons/site.webmanifest" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/themes/dark.css" />
-    <link rel="stylesheet" href="css/fursona.css" />
-    <link rel="stylesheet" href="css/gallery.css" />
-    <script type="application/ld+json" id="page-structured-data">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "inLanguage": "pl",
-        "url": "https://nivereq.cafe/fursona/",
-        "name": "Fursona – nivereq",
-        "description": "Profil fursony nivereq – arktycznego lisa. Ref sheet, paleta kolorów oraz podstawowe informacje.",
         "mainEntity": {
           "@type": "Person",
           "name": "nivereq",
           "alternateName": ["nivi", "nivithefurry"],
-          "description": "Arktyczny lis – fursona twórcy znanego jako nivereq.",
+          "description": "An arctic fox — the fursona of the creator known as nivereq.",
           "nationality": "Polish",
           "knowsLanguage": ["Polish", "English"],
           "image": "https://nivereq.cafe/assets/img/nivereq_current_ref.jpg",
@@ -95,6 +72,17 @@
         }
       }
     </script>
+    <link rel="icon" type="image/png" href="assets/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="assets/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/favicons/site.webmanifest" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous" />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/fursona.css" />
+    <link rel="stylesheet" href="css/gallery.css" />
     <script>
       (function (window, document) {
         if (window.__nivereqGtmInitialized) return;
@@ -151,96 +139,135 @@
     <noscript>
       <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MM7RB9ML" title="Google Tag Manager" height="0" width="0" hidden></iframe>
     </noscript>
-    <div class="ambient ambient-one" aria-hidden="true"></div>
-    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <a class="skip-link" href="#main" data-i18n="controls.skip">Skip to content</a>
 
-    <header class="site-header shell">
-      <a class="wordmark" href="../?lang=pl" data-i18n-href="nav.homeHref" aria-label="nivereq — home">nivereq</a>
-      <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="navigation.main">
-        <a class="nav-link" href="../?lang=pl" data-i18n="nav.home" data-i18n-href="nav.homeHref">Start</a>
-        <a class="nav-link active" href="?lang=pl" data-i18n="nav.fursona">Fursona</a>
-        <a class="nav-link" href="../fursuit/?lang=pl" data-i18n="nav.fursuit" data-i18n-href="nav.fursuitHref">Fursuit</a>
-      </nav>
-      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme" data-i18n-aria-label="controls.themeToggle" data-i18n-title="controls.themeToggle">
-        <i class="bi bi-sun-fill" id="theme-icon" aria-hidden="true"></i>
-      </button>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="./" data-i18n-href="nav.homeHref" aria-label="nivereq — home">nivereq</a>
+        <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="navigation.main">
+          <a class="nav-link" href="./" data-i18n="nav.home" data-i18n-href="nav.homeHref">Home</a>
+          <a class="nav-link active" href="fursona/" aria-current="page" data-i18n="nav.fursona" data-i18n-href="nav.fursonaHref">Fursona</a>
+          <a class="nav-link" href="fursuit/" data-i18n="nav.fursuit" data-i18n-href="nav.fursuitHref">Fursuit</a>
+        </nav>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Change color theme" title="Change color theme" data-i18n-aria-label="controls.themeToggle" data-i18n-title="controls.themeToggle">
+          <i class="bi bi-sun-fill" id="theme-icon" aria-hidden="true"></i>
+        </button>
+      </div>
     </header>
 
-    <main class="shell fursona-content">
-      <section class="fursona-heading">
-        <span class="eyebrow" data-i18n="fursona.eyebrow">Moja postać</span>
-        <h1 data-i18n="fursona.heading">nivereq, arktyczny lis.</h1>
-        <p class="fursona-lede" data-i18n="fursona.intro1">To jest nivereq, choć znajomi często mówią na niego nivi lub niver.</p>
+    <main id="main" class="shell page-content fursona-content" tabindex="-1">
+      <section class="page-intro fursona-heading" aria-labelledby="fursona-title">
+        <span class="eyebrow" data-i18n="fursona.eyebrow">My character</span>
+        <h1 id="fursona-title" data-i18n="fursona.heading">nivereq, the arctic fox.</h1>
+        <p class="page-lede" data-i18n="fursona.intro1">This is <span class="highlight">nivereq</span>, though friends often call him <span class="highlight">nivi</span> or <span class="highlight">niver</span>.</p>
       </section>
 
-      <section class="character-feature" aria-label="Fursona reference image">
-        <button class="character-image-button" id="fursona-image-button" type="button" aria-label="Open fursona image" data-i18n-aria-label="fursona.openImage">
-          <img src="assets/img/nivereq_current_ref.jpg" alt="nivereq – arktyczny lis" data-i18n-alt="fursona.imageAlt" id="fursona-img" />
-          <span class="image-expand"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i><span data-i18n="fursona.expand">Powiększ</span></span>
+      <section class="character-feature" aria-labelledby="character-title">
+        <button class="character-image-button" id="fursona-image-button" type="button" aria-label="Open reference image" data-i18n-aria-label="fursona.openImage" aria-haspopup="dialog">
+          <img src="assets/img/nivereq_current_ref.jpg" alt="nivereq – arctic fox" data-i18n-alt="fursona.imageAlt" id="fursona-img" width="1607" height="1408" fetchpriority="high" />
+          <span class="image-expand" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i><span data-i18n="fursona.expand">Expand</span></span>
         </button>
         <div class="character-copy">
-          <span class="eyebrow" data-i18n="fursona.aboutLabel">O postaci</span>
-          <p data-i18n="fursona.intro2">To niezwykle puszysty, arktyczny lis, którego futro jest tak miękkie, że wydaje się zapraszać do przytulania.</p>
-          <p data-i18n="fursona.intro3">Nie ma nic, co nivereq kocha bardziej niż mocne uściski. Jest wyjątkowo łagodny i przyjazny, a jego ciepła aura sprawia, że każdy w jego towarzystwie czuje się swobodnie.</p>
-          <div class="character-facts">
-            <span class="fact-pill"><i class="bi bi-calendar-heart" aria-hidden="true"></i><span class="fact-pill-label"><span id="age"></span> <span data-i18n="fursona.ageSuffix">lat</span></span></span>
-            <span class="fact-pill fact-pill-relationship"><i class="bi bi-heart" aria-hidden="true"></i><span data-i18n="fursona.taken">Zajęty</span></span>
-            <span class="fact-pill"><i class="bi bi-rulers" aria-hidden="true"></i>178 cm</span>
-            <span class="fact-pill"><i class="bi bi-snow" aria-hidden="true"></i><span data-i18n="fursona.species">Arktyczny lis</span></span>
-          </div>
-          <a class="button button-primary character-download" href="assets/documents/character-card.pdf" download data-i18n-aria-label="fursona.downloadCard" aria-label="Download character card PDF">
+          <h2 class="eyebrow" id="character-title" data-i18n="fursona.aboutLabel">About the character</h2>
+          <p data-i18n="fursona.intro2">He is an incredibly fluffy arctic fox whose fur looks so soft it practically invites hugs.</p>
+          <p data-i18n="fursona.intro3">There is nothing nivereq loves more than tight hugs. He is exceptionally gentle and friendly, and his warm aura makes everyone feel comfortable around him.</p>
+          <dl class="character-facts">
+            <div class="character-fact">
+              <i class="bi bi-calendar-heart" aria-hidden="true"></i>
+              <dt data-i18n="fursona.factAge">Age</dt>
+              <dd><span id="age"></span> <span data-i18n="fursona.ageSuffix">years old</span></dd>
+            </div>
+            <div class="character-fact character-fact-relationship">
+              <i class="bi bi-heart" aria-hidden="true"></i>
+              <dt data-i18n="fursona.factStatus">Status</dt>
+              <dd data-i18n="fursona.taken">Taken</dd>
+            </div>
+            <div class="character-fact">
+              <i class="bi bi-rulers" aria-hidden="true"></i>
+              <dt data-i18n="fursona.factHeight">Height</dt>
+              <dd>178 cm</dd>
+            </div>
+            <div class="character-fact">
+              <i class="bi bi-snow" aria-hidden="true"></i>
+              <dt data-i18n="fursona.factSpecies">Species</dt>
+              <dd data-i18n="fursona.species">Arctic fox</dd>
+            </div>
+          </dl>
+          <a class="button button-primary character-download" href="assets/documents/character-card.pdf" download>
             <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
-            <span data-i18n="fursona.downloadCard">Pobierz kartę postaci (PDF, wersja testowa)</span>
+            <span data-i18n="fursona.downloadCard">Download character card (PDF)</span>
           </a>
         </div>
       </section>
 
       <section class="fursona-section" aria-labelledby="palette-heading">
-        <div class="section-intro section-intro-compact">
-          <span class="eyebrow" data-i18n="fursona.paletteEyebrow">Kolory postaci</span>
-          <h2 id="palette-heading" data-i18n="fursona.palette">Paleta kolorów</h2>
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="eyebrow" data-i18n="fursona.paletteEyebrow">Character colors</span>
+            <h2 id="palette-heading" data-i18n="fursona.palette">Color palette</h2>
+          </div>
         </div>
         <div class="palette-grid">
-          <button class="color-swatch" data-color="#fa557a" style="--swatch: #fa557a" type="button" aria-label="Copy color #fa557a"><span>#fa557a</span></button>
-          <button class="color-swatch" data-color="#da2f55" style="--swatch: #da2f55" type="button" aria-label="Copy color #da2f55"><span>#da2f55</span></button>
-          <button class="color-swatch" data-color="#b8fff1" style="--swatch: #b8fff1" type="button" aria-label="Copy color #b8fff1"><span>#b8fff1</span></button>
-          <button class="color-swatch" data-color="#bdfff2" style="--swatch: #bdfff2" type="button" aria-label="Copy color #bdfff2"><span>#bdfff2</span></button>
-          <button class="color-swatch" data-color="#f3fafa" style="--swatch: #f3fafa" type="button" aria-label="Copy color #f3fafa"><span>#f3fafa</span></button>
+          <button class="color-swatch" data-color="#f3fafa" style="--swatch: #f3fafa" type="button" aria-label="Copy color #f3fafa"><span class="color-swatch-name" data-i18n="fursona.colors.body">Body color</span><span class="color-swatch-label"><span>#f3fafa</span><i class="bi bi-copy" aria-hidden="true"></i></span></button>
+          <button class="color-swatch" data-color="#bdfff2" style="--swatch: #bdfff2" type="button" aria-label="Copy color #bdfff2"><span class="color-swatch-name" data-i18n="fursona.colors.hair">Hair and tail accents</span><span class="color-swatch-label"><span>#bdfff2</span><i class="bi bi-copy" aria-hidden="true"></i></span></button>
+          <button class="color-swatch" data-color="#b8fff1" style="--swatch: #b8fff1" type="button" aria-label="Copy color #b8fff1"><span class="color-swatch-name" data-i18n="fursona.colors.beans">Paw beans and nose</span><span class="color-swatch-label"><span>#b8fff1</span><i class="bi bi-copy" aria-hidden="true"></i></span></button>
+          <button class="color-swatch" data-color="#fa557a" style="--swatch: #fa557a" type="button" aria-label="Copy color #fa557a"><span class="color-swatch-name" data-i18n="fursona.colors.tongue">Tongue</span><span class="color-swatch-label"><span>#fa557a</span><i class="bi bi-copy" aria-hidden="true"></i></span></button>
+          <button class="color-swatch" data-color="#da2f55" style="--swatch: #da2f55" type="button" aria-label="Copy color #da2f55"><span class="color-swatch-name" data-i18n="fursona.colors.mouth">Inner mouth</span><span class="color-swatch-label"><span>#da2f55</span><i class="bi bi-copy" aria-hidden="true"></i></span></button>
         </div>
+        <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
       </section>
 
       <section class="fursona-section gallery-section" aria-labelledby="gallery-heading">
-        <div class="section-intro section-intro-compact">
-          <span class="eyebrow" data-i18n="fursona.galleryEyebrow">Prace społeczności</span>
-          <h2 id="gallery-heading" data-i18n="fursona.arts">Art</h2>
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="eyebrow" data-i18n="fursona.galleryEyebrow">Community artwork</span>
+            <h2 id="gallery-heading" data-i18n="fursona.arts">Art</h2>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn prev" type="button" data-i18n-aria-label="fursona.previousArt" aria-label="Previous artwork" disabled><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <button class="carousel-btn next" type="button" data-i18n-aria-label="fursona.nextArt" aria-label="Next artwork" disabled><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
         </div>
         <div class="art-carousel">
-          <button class="carousel-btn prev" type="button" data-i18n-aria-label="fursona.previousArt" aria-label="Previous artworks"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
-          <div class="carousel-viewport"><div class="carousel-track"></div></div>
-          <button class="carousel-btn next" type="button" data-i18n-aria-label="fursona.nextArt" aria-label="Next artworks"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          <div class="carousel-viewport">
+            <div class="carousel-track" aria-busy="true">
+              <span class="art-tile art-tile-skeleton" aria-hidden="true"></span>
+              <span class="art-tile art-tile-skeleton" aria-hidden="true"></span>
+              <span class="art-tile art-tile-skeleton" aria-hidden="true"></span>
+              <span class="art-tile art-tile-skeleton" aria-hidden="true"></span>
+              <span class="art-tile art-tile-skeleton" aria-hidden="true"></span>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer shell">
-      <a class="wordmark footer-wordmark" href="../?lang=pl" data-i18n-href="nav.homeHref">nivereq</a>
-      <p class="footer-copy">© <span id="year"></span> nivereq.cafe</p>
-      <div class="footer-tools">
-        <p class="footer-note" data-i18n="footer.note">zrobione z ❤️ i ☕</p>
-        <nav class="lang-switch" aria-label="Language" data-i18n-aria-label="navigation.language">
-          <a href="?lang=pl" data-lang="pl">PL</a><span aria-hidden="true">/</span><a href="?lang=en" data-lang="en">EN</a>
-        </nav>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="wordmark footer-wordmark" href="./" data-i18n-href="nav.homeHref">nivereq</a>
+        <p class="footer-copy">© <span id="year"></span> nivereq.cafe</p>
+        <div class="footer-tools">
+          <p class="footer-note" data-i18n="footer.note">made with ❤️ &amp; ☕</p>
+          <nav class="lang-switch" aria-label="Language" data-i18n-aria-label="navigation.language">
+            <a href="?lang=pl" data-lang="pl" hreflang="pl" lang="pl">PL</a><span aria-hidden="true">/</span><a href="?lang=en" data-lang="en" hreflang="en" lang="en">EN</a>
+          </nav>
+        </div>
       </div>
     </footer>
 
-    <div class="image-modal" id="image-modal" aria-hidden="true">
-      <button class="modal-close" id="modal-close" type="button" aria-label="Close image" data-i18n-aria-label="fursona.closeImage"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-      <img id="modal-img" src="assets/img/nivereq_current_ref.jpg" alt="Powiększona fursona" data-i18n-alt="fursona.modalAlt" />
-    </div>
-    <div id="art-viewer" class="art-viewer" aria-hidden="true">
-      <button class="modal-close" id="art-viewer-close" type="button" aria-label="Close artwork" data-i18n-aria-label="fursona.closeImage"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-      <div class="viewer-content"><img id="viewer-img" alt="Artwork by community" /><p id="viewer-author"></p></div>
-    </div>
+    <dialog class="lightbox" id="image-modal" aria-label="Enlarged fursona image" data-i18n-aria-label="fursona.modalAlt">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close preview" data-i18n-aria-label="fursona.closeImage"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      <figure class="lightbox-figure">
+        <img id="modal-img" alt="Enlarged fursona image" data-i18n-alt="fursona.modalAlt" />
+      </figure>
+    </dialog>
+    <dialog class="lightbox" id="art-viewer" aria-labelledby="viewer-author">
+      <button class="modal-close" id="art-viewer-close" type="button" aria-label="Close preview" data-i18n-aria-label="fursona.closeImage"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      <figure class="lightbox-figure">
+        <img id="viewer-img" alt="" />
+        <figcaption id="viewer-author"></figcaption>
+      </figure>
+    </dialog>
 
     <script src="js/main.js"></script>
     <script src="js/Utility/themeSwitcher.js"></script>

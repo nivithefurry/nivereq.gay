@@ -3,29 +3,38 @@ const galleryViewport = document.querySelector(".carousel-viewport");
 const previousArtwork = document.querySelector(".carousel-btn.prev");
 const nextArtwork = document.querySelector(".carousel-btn.next");
 const artViewer = document.getElementById("art-viewer");
-let galleryOffset = 0;
-let artworkReturnFocus = null;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let galleryFrame = 0;
 
 function updateGalleryControls() {
-  if (!galleryTrack || !galleryViewport) return;
-  const maxOffset = Math.max(0, galleryTrack.scrollWidth - galleryViewport.clientWidth);
-  galleryOffset = Math.min(galleryOffset, maxOffset);
-  galleryTrack.style.transform = `translateX(-${galleryOffset}px)`;
-  if (previousArtwork) previousArtwork.disabled = galleryOffset <= 0;
-  if (nextArtwork) nextArtwork.disabled = galleryOffset >= maxOffset;
+  galleryFrame = 0;
+  if (!galleryViewport) return;
+  const maxScroll = Math.max(0, galleryViewport.scrollWidth - galleryViewport.clientWidth);
+  const position = Math.abs(galleryViewport.scrollLeft);
+  if (previousArtwork) previousArtwork.disabled = position <= 2;
+  if (nextArtwork) nextArtwork.disabled = position >= maxScroll - 2;
 }
 
-function openArtwork(image) {
-  artworkReturnFocus = image;
+function scheduleGalleryControls() {
+  if (!galleryFrame) galleryFrame = requestAnimationFrame(updateGalleryControls);
+}
+
+function scrollGallery(direction) {
+  if (!galleryViewport) return;
+  galleryViewport.scrollBy({
+    left: direction * galleryViewport.clientWidth * 0.8,
+    behavior: reducedMotion.matches ? "auto" : "smooth",
+  });
+}
+
+function openArtwork(image, opener) {
   const viewerImage = document.getElementById("viewer-img");
   const authorLabel = document.getElementById("viewer-author");
   const translations = window.siteTranslations?.fursona;
   viewerImage.src = image.src;
   viewerImage.alt = image.alt;
   authorLabel.textContent = `${translations?.artBy || "Art"}: ${image.dataset.author || translations?.unknownArtist || "Unknown artist"}`;
-  artViewer.classList.add("active");
-  artViewer.setAttribute("aria-hidden", "false");
-  document.getElementById("art-viewer-close")?.focus();
+  openLightbox(artViewer, opener);
 }
 
 async function loadGallery() {
@@ -36,32 +45,36 @@ async function loadGallery() {
     const response = await fetch("data/arts.json");
     if (!response.ok) throw new Error(`Gallery data request failed (${response.status}).`);
     const artworks = await response.json();
+    if (!Array.isArray(artworks)) throw new Error("Gallery data is not a list.");
     artworks.sort((first, second) => second.timestamp_added - first.timestamp_added);
 
     const rootPath = window.siteRoot || "/";
-    const translations = window.siteTranslations.fursona;
-    const artworkElements = artworks.map((artwork) => {
+    const translations = window.siteTranslations?.fursona;
+    const artBy = translations?.artBy || "Art";
+    const unknownArtist = translations?.unknownArtist || "Unknown artist";
+    const artworkElements = artworks.filter((artwork) => typeof artwork?.src === "string").map((artwork) => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "art-tile";
+      tile.setAttribute("aria-haspopup", "dialog");
+
       const image = document.createElement("img");
       image.src = artwork.src.startsWith("/") && rootPath !== "/"
         ? `${rootPath.slice(0, -1)}${artwork.src}`
         : artwork.src;
-      image.dataset.author = artwork.author || translations.unknownArtist;
-      image.alt = `${translations.artBy}: ${image.dataset.author}`;
+      image.dataset.author = artwork.author || unknownArtist;
+      image.alt = `${artBy}: ${image.dataset.author}`;
       image.loading = "lazy";
-      image.addEventListener("click", () => openArtwork(image));
-      image.tabIndex = 0;
-      image.setAttribute("role", "button");
-      image.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openArtwork(image);
-        }
-      });
-      return image;
+      image.decoding = "async";
+      image.width = 256;
+      image.height = 256;
+
+      tile.append(image);
+      tile.addEventListener("click", () => openArtwork(image, tile));
+      return tile;
     });
 
     galleryTrack.replaceChildren(...artworkElements);
-    updateGalleryControls();
   } catch (error) {
     console.warn("Art gallery could not be loaded.", error);
     const translations = window.siteTranslations?.fursona;
@@ -71,31 +84,15 @@ async function loadGallery() {
     errorMessage.className = "gallery-error";
     errorMessage.textContent = message;
     galleryTrack.replaceChildren(errorMessage);
+  } finally {
+    galleryTrack.removeAttribute("aria-busy");
+    updateGalleryControls();
   }
 }
 
-previousArtwork?.addEventListener("click", () => {
-  galleryOffset = Math.max(0, galleryOffset - galleryViewport.clientWidth * 0.8);
-  updateGalleryControls();
-});
-nextArtwork?.addEventListener("click", () => {
-  galleryOffset += galleryViewport.clientWidth * 0.8;
-  updateGalleryControls();
-});
-window.addEventListener("resize", updateGalleryControls);
-
-function closeArtViewer() {
-  if (!artViewer?.classList.contains("active")) return;
-  artViewer.classList.remove("active");
-  artViewer.setAttribute("aria-hidden", "true");
-  artworkReturnFocus?.focus();
-}
-
-artViewer?.addEventListener("click", (event) => {
-  if (event.target === artViewer || event.target.closest("#art-viewer-close")) closeArtViewer();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeArtViewer();
-});
+previousArtwork?.addEventListener("click", () => scrollGallery(-1));
+nextArtwork?.addEventListener("click", () => scrollGallery(1));
+galleryViewport?.addEventListener("scroll", scheduleGalleryControls, { passive: true });
+window.addEventListener("resize", scheduleGalleryControls);
 
 loadGallery();

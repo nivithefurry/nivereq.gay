@@ -4,7 +4,7 @@
     "description": "Poznaj nivereq — streamera, twórcę, programistę i futrzaka z Krakowa."
   },
   "nav": { "home": "Start", "fursona": "Fursona", "fursuit": "Fursuit", "fursonaHref": "/fursona/?lang=pl", "fursuitHref": "/fursuit/?lang=pl", "homeHref": "/pl" },
-  "controls": { "themeToggle": "Zmień motyw kolorystyczny" },
+  "controls": { "themeToggle": "Zmień motyw kolorystyczny", "skip": "Przejdź do treści" },
   "hero": {
     "affiliation": "Część Aethers Media Group",
     "avatarAlt": "Animowany avatar nivereq",
@@ -14,7 +14,9 @@
     "aboutLink": "Kilka słów o mnie",
     "patLabel": "pat pat",
     "patAvatarLabel": "Pogłaszcz avatar",
-    "patLimitMessage": "👀 Nie za dużo tej miłości?"
+    "patLimitMessage": "👀 Nie za dużo tej miłości?",
+    "patSyncError": "Nie udało się zapisać głaskania. Spróbuj ponownie.",
+    "socialLabel": "Media społecznościowe"
   },
   "about": {
     "eyebrow": "Poza ekranem",
@@ -35,7 +37,8 @@
   "footer": { "note": "zrobione z ❤️ i ☕" },
   "console": { "message": "Nie podglądaj kodu, futrzaku!" },
   "widgets": {
-    "spotify": { "now": "Aktualnie słucha", "paused": "Wstrzymano" },
+    "spotify": { "now": "Aktualnie słucha", "paused": "Wstrzymano", "loading": "Sprawdzam, co gra…", "idle": "Teraz nic nie gra.", "unavailable": "Status Spotify jest chwilowo niedostępny.", "albumArt": "Okładka albumu {album}", "progress": "Postęp utworu" },
+    "discordLoading": "Ładowanie…",
     "discordOnline": "{count} osób online",
     "discordUnavailable": "Status Discorda jest chwilowo niedostępny."
   },
@@ -47,6 +50,7 @@
     "expand": "Powiększ",
     "aboutLabel": "O postaci",
     "downloadCard": "Pobierz kartę postaci (PDF)",
+    "colors": { "body": "Kolor futra", "hair": "Akcenty włosów i ogona", "beans": "Poduszki łap i nos", "tongue": "Język", "mouth": "Wnętrze pyszczka" },
     "paletteEyebrow": "Kolory postaci",
     "galleryEyebrow": "Prace społeczności",
     "previousArt": "Poprzednie prace",
@@ -57,8 +61,12 @@
     "intro1": "To jest <span class=\"highlight\">nivereq</span>, choć znajomi często mówią na niego po prostu <span class=\"highlight\">nivi</span> lub <span class=\"highlight\">niver</span>.",
     "intro2": "To niezwykle puszysty, arktyczny lis, którego futro jest tak miękkie, że wydaje się zapraszać do przytulania.",
     "intro3": "Nie ma nic, co nivereq kocha bardziej niż mocne uściski. Jest wyjątkowo łagodny i przyjazny, a jego ciepła aura sprawia, że każdy w jego towarzystwie czuje się swobodnie.",
-    "palette": "🎨 Paleta kolorów",
+    "palette": "Paleta kolorów",
     "basics": "ℹ️ Podstawowe informacje",
+    "factAge": "Wiek",
+    "factStatus": "Status",
+    "factHeight": "Wzrost",
+    "factSpecies": "Gatunek",
     "ageSuffix": "lat",
     "taken": "Zajęty",
     "species": "Arktyczny lis",
@@ -86,7 +94,8 @@
     "photoAlt": "Zdjęcie fursuita",
     "by": "Zdjęcie:"
   },
+  "live": { "eyebrow": "W tej chwili", "title": "Na żywo" },
   "community": { "eyebrow": "Społeczność" },
-  "listening": { "eyebrow": "Na żywo" },
+  "listening": { "eyebrow": "Teraz słucham" },
   "navigation": { "main": "Nawigacja główna", "language": "Język" }
 }
